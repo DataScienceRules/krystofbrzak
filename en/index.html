@@ -136,7 +136,11 @@
     </nav>
 
 
-    <div class="hamburger" id="hamburger">&#9776;</div>
+    <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+            <path d="M2 5h22M2 13h22M2 21h22" stroke="currentColor" stroke-width="2.5"/>
+        </svg>
+    </button>
 </header>
 <!--    <img src="/photos/prague_background.jpg" class="background_photo" alt="Nothing">-->
 
@@ -148,17 +152,12 @@
                 muted
                 playsinline
                 preload="auto"
-                poster="/photos/drawing_animation_final_frame.jpg"
-                data-desktop-src="/photos/drawing_animation.mp4"
-                data-mobile-src="/photos/animace_mobile.mp4"
-                data-desktop-poster="/photos/drawing_animation_final_frame.jpg"
-                data-mobile-poster="/photos/animace_mobile_final_frame_1.1.2.jpg"
+                poster="/photos/portret_polygon_mobile.jpg"
+                data-src="/photos/portret_polygon_mobile.mp4"
             ></video>
             <img
                 class="intro-video-final-frame"
-                src="/photos/drawing_animation_final_frame.jpg"
-                data-desktop-src="/photos/drawing_animation_final_frame.jpg"
-                data-mobile-src="/photos/animace_mobile_final_frame_1.1.2.jpg"
+                src="/photos/portret_polygon_mobile.jpg"
                 alt=""
                 aria-hidden="true"
                 loading="eager"
@@ -197,25 +196,21 @@
                 </div>
 -->
 
-                <h3 data-translate="profile.servicesHeader">Services</h3>
-                <div class="card" id="service1">
-                    <h4 data-translate="profile.service1Title">Project leadership</h4>
-                    <p data-translate="profile.service1Text" id="servicet1">From assignment to outcome. Agile implementation of requirements in a fast-changing environment.</p>
-                </div>
-
-                <div class="card" id="service2">
-                    <h4 data-translate="profile.service2Title">AI implementation</h4>
-                    <p data-translate="profile.service2Text" id="servicet2">Accelerating business processes, development, and data work with large language models.</p>
-                </div>
-
-                <div class="card" id="service3">
-                    <h4 data-translate="profile.service3Title">Technical overlap</h4>
-                    <p data-translate="profile.service3Text" id="servicet3">IT education and a developer background.</p>
-                </div>
-
-                <div class="card" id="service4">
-                    <h4 data-translate="profile.service4Title">Diplomacy</h4>
-                    <p data-translate="profile.service4Text" id="servicet4">Complex negotiations with a wide range of clients.</p>
+                <div class="services">
+                    <h3 data-translate="profile.servicesHeader">Services</h3>
+                    <p class="services-question" data-translate="profile.servicesQuestion">What can I do?</p>
+                    <div class="services-content">
+                        <div class="services-media">
+                            <video class="services-video" muted playsinline preload="none" aria-hidden="true"
+                                   src="/photos/veletoc_final_2.mp4" poster="/photos/veletoc_final_2.jpg"></video>
+                        </div>
+                        <div class="services-titles">
+                            <h4 data-translate="profile.service1Title">Project leadership</h4>
+                            <h4 data-translate="profile.service2Title">AI supported development</h4>
+                            <h4 data-translate="profile.service3Title">Technical overlap</h4>
+                            <h4 data-translate="profile.service4Title">Diplomacy</h4>
+                        </div>
+                    </div>
                 </div>
 
                 <h3 data-translate="profile.techHeader">Tech stack</h3>
@@ -312,40 +307,42 @@
                 </div>
                 -->
 
-                <div class="card" id="project1">
-<!--                    <img src="/flags/toyboy.png" alt="Project icon" class="project-icon">-->
-                    <h4 data-translate="profile.project1Title">ToyBoy</h4>
-                    <p data-translate="profile.project1Text">An innovative project in 3D printing. A complete e-commerce solution with custom toys for adults.</p>
-                </div>
+                <div class="project-list">
+                    <div class="card" id="project1">
+    <!--                    <img src="/flags/toyboy.png" alt="Project icon" class="project-icon">-->
+                        <h4 data-translate="profile.project1Title">ToyBoy</h4>
+                        <p data-translate="profile.project1Text">An innovative project in 3D printing. A complete e-commerce solution with custom toys for adults.</p>
+                    </div>
 
-                <div class="card" id="project2">
-                    <img src="/flags/bezbalogo-circle.png" alt="Project icon" class="project-icon">
-                    <h4 data-translate="profile.project2Title">Bezba Transport</h4>
-                    <p data-translate="profile.project2Text">Takeover of a fleet management and trip-planning system. Implementation of a telecommunications switchboard.</p>
-                </div>
+                    <div class="card" id="project2">
+                        <img src="/flags/bezbalogo-circle.png" alt="Project icon" class="project-icon">
+                        <h4 data-translate="profile.project2Title">Bezba Transport</h4>
+                        <p data-translate="profile.project2Text">Takeover of a fleet management and trip-planning system. Implementation of a telecommunications switchboard.</p>
+                    </div>
 
-                <div class="card" id="project3">
-<!--                    <img src="/flags/icons8-chatgpt-50_2x.png" alt="Project icon" class="project-icon">-->
-                    <h4 data-translate="profile.project3Title">Langard CRM</h4>
-                    <p data-translate="profile.project3Text">A custom CRM system for Langard.</p>
-                </div>
+                    <div class="card" id="project3">
+    <!--                    <img src="/flags/icons8-chatgpt-50_2x.png" alt="Project icon" class="project-icon">-->
+                        <h4 data-translate="profile.project3Title">Langard CRM</h4>
+                        <p data-translate="profile.project3Text">A custom CRM system for Langard.</p>
+                    </div>
 
-                <div class="card" id="project4">
-<!--                    <img src="/flags/icons8-chatgpt-50_2x.png" alt="Project icon" class="project-icon">-->
-                    <h4 data-translate="profile.project4Title">Vilirio</h4>
-                    <p data-translate="profile.project4Text">A platform with gamification features for managing a portfolio of collectible items.</p>
-                </div>
+                    <div class="card" id="project4">
+    <!--                    <img src="/flags/icons8-chatgpt-50_2x.png" alt="Project icon" class="project-icon">-->
+                        <h4 data-translate="profile.project4Title">Vilirio</h4>
+                        <p data-translate="profile.project4Text">A platform with gamification features for managing a portfolio of collectible items.</p>
+                    </div>
 
-                <div class="card" id="project5">
-<!--                    <img src="/flags/IDC-logo-2022-circle.png" alt="Project icon" class="project-icon">-->
-                    <h4 data-translate="profile.project5Title">Wallet - Tech spend by Vendor</h4>
-                    <p data-translate="profile.project5Text">A greenfield data product for IDC. A combination of many data sources to create a unique view of the global market.</p>
-                </div>
+                    <div class="card" id="project5">
+    <!--                    <img src="/flags/IDC-logo-2022-circle.png" alt="Project icon" class="project-icon">-->
+                        <h4 data-translate="profile.project5Title">Wallet - Tech spend by Vendor</h4>
+                        <p data-translate="profile.project5Text">A greenfield data product for IDC. A combination of many data sources to create a unique view of the global market.</p>
+                    </div>
 
-                <div class="card" id="project6">
-                    <img src="/flags/01-skoda-logo-picturemark-icon-transparent.png" alt="Project icon" class="project-icon">
-                    <h4 data-translate="profile.project6Title">Telematics data analysis</h4>
-                    <p data-translate="profile.project6Text">An algorithm for detecting and evaluating driving style based on telematics data from ŠKODA Auto a.s. Supporting risk management.</p>
+                    <div class="card" id="project6">
+                        <img src="/flags/01-skoda-logo-picturemark-icon-transparent.png" alt="Project icon" class="project-icon">
+                        <h4 data-translate="profile.project6Title">Telematics data analysis</h4>
+                        <p data-translate="profile.project6Text">An algorithm for detecting and evaluating driving style based on telematics data from ŠKODA Auto a.s. Supporting risk management.</p>
+                    </div>
                 </div>
 
 <!--                <div class="card">-->
