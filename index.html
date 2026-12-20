@@ -136,7 +136,11 @@
     </nav>
 
 
-    <div class="hamburger" id="hamburger">&#9776;</div>
+    <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+            <path d="M2 5h22M2 13h22M2 21h22" stroke="currentColor" stroke-width="2.5"/>
+        </svg>
+    </button>
 </header>
 <!--    <img src="/photos/prague_background.jpg" class="background_photo" alt="Nothing">-->
 
@@ -148,17 +152,12 @@
                 muted
                 playsinline
                 preload="auto"
-                poster="/photos/drawing_animation_final_frame.jpg"
-                data-desktop-src="/photos/drawing_animation.mp4"
-                data-mobile-src="/photos/animace_mobile.mp4"
-                data-desktop-poster="/photos/drawing_animation_final_frame.jpg"
-                data-mobile-poster="/photos/animace_mobile_final_frame_1.1.2.jpg"
+                poster="/photos/portret_polygon_mobile.jpg"
+                data-src="/photos/portret_polygon_mobile.mp4"
             ></video>
             <img
                 class="intro-video-final-frame"
-                src="/photos/drawing_animation_final_frame.jpg"
-                data-desktop-src="/photos/drawing_animation_final_frame.jpg"
-                data-mobile-src="/photos/animace_mobile_final_frame_1.1.2.jpg"
+                src="/photos/portret_polygon_mobile.jpg"
                 alt=""
                 aria-hidden="true"
                 loading="eager"
@@ -197,25 +196,21 @@
                 </div>
 -->
 
-                <h3 data-translate="profile.servicesHeader">Služby</h3>
-                <div class="card" id="service1">
-                    <h4 data-translate="profile.service1Title">Projektové vedení</h4>
-                    <p data-translate="profile.service1Text" id="servicet1">Od zadání k cíli. Agilní zapracování požadavků v rychle se měnícím prostředí.</p>
-                </div>
-
-                <div class="card" id="service2">
-                    <h4 data-translate="profile.service2Title">AI implementace</h4>
-                    <p data-translate="profile.service2Text" id="servicet2">Zrychlení firemních procesů, vývoje i zpracování dat pomocí velkých jazykových modelů</p>
-                </div>
-
-                <div class="card" id="service3">
-                    <h4 data-translate="profile.service3Title">Technický přesah</h4>
-                    <p data-translate="profile.service3Text" id="servicet3">IT vzdělání a developerský background.</p>
-                </div>
-
-                <div class="card" id="service4">
-                    <h4 data-translate="profile.service4Title">Diplomacie</h4>
-                    <p data-translate="profile.service4Text" id="servicet4">Složitá vyjednávání s různorodými klienty.</p>
+                <div class="services">
+                    <h3 data-translate="profile.servicesHeader">Služby</h3>
+                    <p class="services-question" data-translate="profile.servicesQuestion">Co dovedu?</p>
+                    <div class="services-content">
+                        <div class="services-media">
+                            <video class="services-video" muted playsinline preload="none" aria-hidden="true"
+                                   src="/photos/veletoc_final_2.mp4" poster="/photos/veletoc_final_2.jpg"></video>
+                        </div>
+                        <div class="services-titles">
+                            <h4 data-translate="profile.service1Title">Projektové vedení</h4>
+                            <h4 data-translate="profile.service2Title">Vývoj s podporou AI</h4>
+                            <h4 data-translate="profile.service3Title">Technický přesah</h4>
+                            <h4 data-translate="profile.service4Title">Diplomacie</h4>
+                        </div>
+                    </div>
                 </div>
 
                 <h3 data-translate="profile.techHeader">Technologie</h3>
@@ -312,40 +307,42 @@
                 </div>
                 -->
 
-                <div class="card" id="project1">
-<!--                    <img src="/flags/toyboy.png" alt="Project icon" class="project-icon">-->
-                    <h4 data-translate="profile.project1Title">ToyBoy</h4>
-                    <p data-translate="profile.project1Text">Inovativní projekt v oblasti 3D tisku. Kompletní E-shop s hračkami na míru pro dospělé</p>
-                </div>
+                <div class="project-list">
+                    <div class="card" id="project1">
+    <!--                    <img src="/flags/toyboy.png" alt="Project icon" class="project-icon">-->
+                        <h4 data-translate="profile.project1Title">ToyBoy</h4>
+                        <p data-translate="profile.project1Text">Inovativní projekt v oblasti 3D tisku. Kompletní E-shop s hračkami na míru pro dospělé</p>
+                    </div>
 
-                <div class="card" id="project2">
-                    <img src="/flags/bezbalogo-circle.png" alt="Project icon" class="project-icon">
-                    <h4 data-translate="profile.project2Title">Bezba doprava</h4>
-                    <p data-translate="profile.project2Text">Převzetí systému na správu flotily a plánování jízd. Implementace telekomunikační ústředny</p>
-                </div>
+                    <div class="card" id="project2">
+                        <img src="/flags/bezbalogo-circle.png" alt="Project icon" class="project-icon">
+                        <h4 data-translate="profile.project2Title">Bezba doprava</h4>
+                        <p data-translate="profile.project2Text">Převzetí systému na správu flotily a plánování jízd. Implementace telekomunikační ústředny</p>
+                    </div>
 
-                <div class="card" id="project3">
-<!--                    <img src="/flags/icons8-chatgpt-50_2x.png" alt="Project icon" class="project-icon">-->
-                    <h4 data-translate="profile.project3Title">Langard CRM</h4>
-                    <p data-translate="profile.project3Text">CRM systém na míru pro společnost Langard</p>
-                </div>
+                    <div class="card" id="project3">
+    <!--                    <img src="/flags/icons8-chatgpt-50_2x.png" alt="Project icon" class="project-icon">-->
+                        <h4 data-translate="profile.project3Title">Langard CRM</h4>
+                        <p data-translate="profile.project3Text">CRM systém na míru pro společnost Langard</p>
+                    </div>
 
-                <div class="card" id="project4">
-<!--                    <img src="/flags/icons8-chatgpt-50_2x.png" alt="Project icon" class="project-icon">-->
-                    <h4 data-translate="profile.project4Title">Vilirio</h4>
-                    <p data-translate="profile.project4Text">Platforma s gamifikačními prvky pro správu portfolia se sběratelskými předměty</p>
-                </div>
+                    <div class="card" id="project4">
+    <!--                    <img src="/flags/icons8-chatgpt-50_2x.png" alt="Project icon" class="project-icon">-->
+                        <h4 data-translate="profile.project4Title">Vilirio</h4>
+                        <p data-translate="profile.project4Text">Platforma s gamifikačními prvky pro správu portfolia se sběratelskými předměty</p>
+                    </div>
 
-                <div class="card" id="project5">
-<!--                    <img src="/flags/IDC-logo-2022-circle.png" alt="Project icon" class="project-icon">-->
-                    <h4 data-translate="profile.project5Title">Wallet - Tech spend by Vendor</h4>
-                    <p data-translate="profile.project5Text">Datový produkt na zelené louce pro společnost IDC. Kombinace mnoha datových zdrojů pro vytvoření unikátního pohledu na globální trh</p>
-                </div>
+                    <div class="card" id="project5">
+    <!--                    <img src="/flags/IDC-logo-2022-circle.png" alt="Project icon" class="project-icon">-->
+                        <h4 data-translate="profile.project5Title">Wallet - Tech spend by Vendor</h4>
+                        <p data-translate="profile.project5Text">Datový produkt na zelené louce pro společnost IDC. Kombinace mnoha datových zdrojů pro vytvoření unikátního pohledu na globální trh</p>
+                    </div>
 
-                <div class="card" id="project6">
-                    <img src="/flags/01-skoda-logo-picturemark-icon-transparent.png" alt="Project icon" class="project-icon">
-                    <h4 data-translate="profile.project6Title">Analýza telematických dat</h4>
-                    <p data-translate="profile.project6Text">Algoritmus pro detekci a vyhodnocení stylu řízení na základě telematických dat společnosti ŠKODA Auto a.s. Podklad pro řízení rizik</p>
+                    <div class="card" id="project6">
+                        <img src="/flags/01-skoda-logo-picturemark-icon-transparent.png" alt="Project icon" class="project-icon">
+                        <h4 data-translate="profile.project6Title">Analýza telematických dat</h4>
+                        <p data-translate="profile.project6Text">Algoritmus pro detekci a vyhodnocení stylu řízení na základě telematických dat společnosti ŠKODA Auto a.s. Podklad pro řízení rizik</p>
+                    </div>
                 </div>
 
 <!--                <div class="card">-->

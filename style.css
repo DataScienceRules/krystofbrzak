@@ -27,31 +27,33 @@ body{
     transition: opacity 0.18s ease;
 }
 
-html.intro-scroll-locked,
-body.intro-scroll-locked {
-    height: 100%;
-    overflow: hidden;
-    overscroll-behavior: none;
-}
+@media (width > 768px) {
+    html.intro-scroll-locked,
+    body.intro-scroll-locked {
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+    }
 
-body.intro-scroll-locked {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    touch-action: none;
-}
+    body.intro-scroll-locked {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        touch-action: none;
+    }
 
-body.intro-header-hidden .header {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(-110%);
-}
+    body.intro-header-hidden .header {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-110%);
+    }
 
-body.intro-header-visible .header {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0);
-    animation: introHeaderSlideDown 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    body.intro-header-visible .header {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+        animation: introHeaderSlideDown 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
 }
 
 body.page-transition-out {
@@ -211,6 +213,98 @@ img {
 }
 
 
+.services {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(80vw, 48rem);
+}
+
+.services-question {
+    margin: 0.4rem 0 clamp(1.5rem, 3vw, 2.5rem);
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    font-style: italic;
+    color: #ffd0a8;
+}
+
+.services-content {
+    display: grid;
+    grid-template-columns: min(38.4vw, 21.6rem) fit-content(52%);
+    justify-content: center;
+    align-items: center;
+    gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.services-media {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+}
+
+.services-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* The square export has a letterboxed 16:9 image in its center. */
+    transform: scale(1.8);
+}
+
+.services-titles {
+    display: grid;
+    gap: clamp(1rem, 2.2vw, 2rem);
+    text-align: left;
+}
+
+.services-titles h4 {
+    font-size: clamp(1.2rem, 2.1vw, 1.75rem);
+    line-height: 1.3;
+    font-weight: 500;
+    text-wrap: balance;
+}
+
+@media (max-width: 600px) {
+    .services {
+        width: 100%;
+    }
+
+    .services-content {
+        grid-template-columns: 1fr;
+    }
+
+    .services-media {
+        width: min(72vw, 16.8rem);
+        justify-self: center;
+    }
+
+    .services-titles {
+        text-align: center;
+    }
+}
+
+.project-list > .card {
+    border: 1px solid rgba(255, 208, 168, 0.75);
+    border-radius: 22px;
+    background: rgba(2, 59, 66, 0.35);
+    box-shadow: inset 0 0 0 1px rgba(255, 245, 217, 0.06);
+    text-align: left;
+}
+
+.project-list h4 {
+    color: #ffd0a8;
+    font-size: 1.1rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.project-list p {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.project-icon {
+    object-fit: contain;
+    opacity: 0.9;
+}
+
 .traits {
     gap: 6rem;
     max-width: 400px;
@@ -272,7 +366,7 @@ img {
 
 
 
-@media (min-width: 768px) {
+@media (width > 768px) {
     :root {
         --section-inline-margin: clamp(3rem, 20vw, 20rem);
     }
@@ -622,81 +716,24 @@ img {
         line-height: 1.7;
     }
 
-    #service1,
-    #service2,
-    #service3,
-    #service4,
-    #project1,
-    #project2,
-    #project3,
-    #project4,
-    #project5,
-    #project6 {
+    .project-list {
+        display: contents;
+    }
+
+    .project-list > .card {
         position: relative;
         min-height: 180px;
         padding: 1.4rem 1.5rem;
-        border: 1px solid rgba(255, 208, 168, 0.75);
-        border-radius: 22px;
         justify-content: center;
-        background: rgba(2, 59, 66, 0.35);
-        box-shadow: inset 0 0 0 1px rgba(255, 245, 217, 0.06);
         transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    #service1:hover,
-    #service2:hover,
-    #service3:hover,
-    #service4:hover,
-    #project1:hover,
-    #project2:hover,
-    #project3:hover,
-    #project4:hover,
-    #project5:hover,
-    #project6:hover {
+    .project-list > .card:hover {
         transform: translateY(-10px);
     }
 
-    #service1 h4,
-    #service2 h4,
-    #service3 h4,
-    #service4 h4,
-    #project1 h4,
-    #project2 h4,
-    #project3 h4,
-    #project4 h4,
-    #project5 h4,
-    #project6 h4 {
-        margin: 0;
-        color: #ffd0a8;
-        font-size: 1.1rem;
-        letter-spacing: 0.03em;
-        text-transform: uppercase;
-    }
-
-    #service1 p,
-    #service2 p,
-    #service3 p,
-    #service4 p,
-    #project1 p,
-    #project2 p,
-    #project3 p,
-    #project4 p,
-    #project5 p,
-    #project6 p {
-        margin: 0;
-        max-width: none;
-        color: #FFF5D9;
-        font-size: 1rem;
-        line-height: 1.5;
-    }
-
-    #project1,
-    #project2,
-    #project3,
-    #project4,
-    #project5,
-    #project6 {
-        padding-right: 1.5rem;
+    .project-list h4 {
+        max-width: calc(100% - 4.5rem);
     }
 
     .project-icon {
@@ -705,17 +742,6 @@ img {
         right: 1rem;
         width: 56px;
         height: 56px;
-        object-fit: contain;
-        opacity: 0.9;
-    }
-
-    #project1 h4,
-    #project2 h4,
-    #project3 h4,
-    #project4 h4,
-    #project5 h4,
-    #project6 h4 {
-        max-width: calc(100% - 4.5rem);
     }
 
 
@@ -1151,9 +1177,6 @@ img {
         width: 100vw;
         min-height: calc(100svh - var(--mobile-header-height));
         margin: 0;
-        padding: clamp(1.5rem, 8svh, 4.5rem) 0 0;
-        align-items: flex-start;
-        justify-content: center;
         overflow: hidden;
     }
 
@@ -1161,33 +1184,15 @@ img {
     .intro-video-final-frame {
         width: 100vw;
         max-width: none;
-        aspect-ratio: 4 / 5;
+        /* Keep the signature to the right of the portrait in the mobile crop. */
+        aspect-ratio: 1.06;
         object-fit: cover;
-    }
-
-    .intro-video {
-        transition: none;
-    }
-
-    .intro-video-final-frame {
-        top: clamp(1.5rem, 8svh, 4.5rem);
-        opacity: 1;
-        transform: translateX(-50%);
-        visibility: hidden;
-        transition: none;
-    }
-
-    .intro-video-section.intro-video-final .intro-video {
-        opacity: 1;
-    }
-
-    .intro-video-section.intro-video-final .intro-video-final-frame {
-        visibility: visible;
+        object-position: 57% center;
     }
 
     .header {
         position: fixed;
-        width: 100%;
+        width: 100vw;
         min-height: var(--mobile-header-height);
         padding: 0.35rem 0.75rem;
         background: #091111;
@@ -1211,7 +1216,8 @@ img {
         right: 0;
         bottom: 0;
         left: 0;
-        right: 0;
+        overflow-y: auto;
+        visibility: hidden;
         background: #111;
         width: 100vw;
         height: calc(100dvh - var(--mobile-header-height));
@@ -1227,6 +1233,7 @@ img {
 
     /* when we add .show it slides in */
     .nav.show {
+        visibility: visible;
         right: 0;
         display: flex;
         width: 100vw;
@@ -1265,10 +1272,14 @@ img {
 
     /* Mobile Hamburger */
     .hamburger {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        background: transparent;
         font-size: 1.8rem;
         line-height: 1;
-        padding: 0 0.25rem 0 0;
-        margin-right: 0;
         cursor: pointer;
         color: #FFF5D9;
     }
@@ -1466,6 +1477,8 @@ img {
     /* Full-width containers */
     .container {
         width: 100%;
+        /* Keep the technology graph's glow inside the mobile viewport. */
+        overflow-x: clip;
         padding-bottom: 25px;
 
     }
@@ -1509,6 +1522,40 @@ img {
         width: 100%;
         align-items: stretch;
         margin: auto;
+    }
+
+    .project-list {
+        display: grid;
+        gap: var(--mobile-component-gap);
+        min-width: 0;
+    }
+
+    .project-list > .card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        row-gap: 0.75rem;
+        padding: clamp(1rem, 4.5vw, 1.5rem);
+        overflow-wrap: anywhere;
+    }
+
+    .project-list h4 {
+        grid-area: 1 / 1;
+        font-size: 1rem;
+        line-height: 1.35;
+        text-wrap: balance;
+    }
+
+    .project-list p {
+        grid-column: 1 / -1;
+        hyphens: auto;
+    }
+
+    .project-icon {
+        grid-area: 1 / 2;
+        width: 2.25rem;
+        height: 2.25rem;
+        margin-left: 0.75rem;
     }
 
     /*.circle-scene {*/

@@ -2,7 +2,6 @@
     const INTRO_SKIP_PARAM = "intro";
     const INTRO_SKIP_VALUE = "skip";
     const INTRO_SESSION_KEY = "krystofIntroAnimationPlayed";
-    const INTRO_MOBILE_MEDIA_QUERY = "(max-width: 768px)";
     const HEADER_REVEAL_AFTER_SECONDS = 3;
 
     if ("scrollRestoration" in window.history) {
@@ -92,10 +91,6 @@
         );
     }
 
-    function isMobileIntroViewport() {
-        return window.matchMedia?.(INTRO_MOBILE_MEDIA_QUERY).matches || window.innerWidth <= 768;
-    }
-
     /**
      * Toggle mobile navigation and language dropdown interactions.
      */
@@ -110,10 +105,9 @@
         }
 
         const syncMobileMenuState = () => {
-            document.body.classList.toggle(
-                "mobile-menu-open",
-                navMenu.classList.contains("show")
-            );
+            const isOpen = navMenu.classList.contains("show");
+            document.body.classList.toggle("mobile-menu-open", isOpen);
+            hamburger.setAttribute("aria-expanded", String(isOpen));
         };
 
         const closeMenus = () => {
@@ -215,7 +209,6 @@
     function initIntroVideoLoader() {
         const introSection = document.querySelector(".intro-video-section");
         const introVideo = introSection?.querySelector(".intro-video");
-        const introFinalFrame = introSection?.querySelector(".intro-video-final-frame");
         const root = document.documentElement;
         const body = document.body;
 
@@ -230,33 +223,10 @@
         let isPlaybackStarting = false;
         let isHeaderVisible = false;
         let fallbackTimer = 0;
-        const isMobileIntro = isMobileIntroViewport();
 
         root.classList.add("intro-scroll-locked");
         body.classList.add("intro-scroll-locked", "intro-header-hidden");
         body.classList.remove("intro-header-visible");
-
-        function applyResponsiveIntroAssets({ loadVideo = false } = {}) {
-            const variant = isMobileIntro ? "mobile" : "desktop";
-            const videoSrc = introVideo.dataset[`${variant}Src`];
-            const posterSrc = introVideo.dataset[`${variant}Poster`];
-            const finalFrameSrc = introFinalFrame?.dataset[`${variant}Src`];
-
-            if (posterSrc && introVideo.getAttribute("poster") !== posterSrc) {
-                introVideo.setAttribute("poster", posterSrc);
-            }
-
-            if (introFinalFrame && finalFrameSrc && introFinalFrame.getAttribute("src") !== finalFrameSrc) {
-                introFinalFrame.setAttribute("src", finalFrameSrc);
-            }
-
-            if (!loadVideo || !videoSrc || introVideo.getAttribute("src") === videoSrc) {
-                return;
-            }
-
-            introVideo.setAttribute("src", videoSrc);
-            introVideo.load();
-        }
 
         function unlockScroll() {
             root.classList.remove("intro-scroll-locked");
@@ -335,8 +305,6 @@
             }
         }
 
-        applyResponsiveIntroAssets();
-
         if (shouldSkipIntroAnimation()) {
             bypassIntroLoading();
             return;
@@ -400,7 +368,7 @@
             return;
         }
 
-        applyResponsiveIntroAssets({ loadVideo: true });
+        introVideo.src = introVideo.dataset.src;
 
         if (introVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
             startIntroVideo();
@@ -500,6 +468,38 @@
     }
 
     /**
+     * Play once as the services come into view. Keep the poster for reduced motion.
+     */
+    function initServicesVideo() {
+        const video = document.querySelector(".services-video");
+
+        if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+        }
+
+        // The poster shows the end of the animation. Avoid flashing it before playback.
+        const poster = video.poster;
+        video.removeAttribute("poster");
+
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.intersectionRatio < 0.2) {
+                video.pause();
+                return;
+            }
+
+            video.play().catch((error) => {
+                if (error.name !== "AbortError") {
+                    video.poster = poster;
+                    observer.disconnect();
+                }
+            });
+        }, { threshold: 0.2 });
+
+        video.addEventListener("ended", () => observer.disconnect(), { once: true });
+        observer.observe(video.parentElement);
+    }
+
+    /**
      * Add a shared fade-in effect to text and media elements inside sections.
      */
     function initFadeIn() {
@@ -525,7 +525,10 @@
         );
 
         faders.forEach((element) => {
-            if (element.matches(".blog-article-paragraph") || element.closest(".blog-list-view")) {
+            if (
+                element.matches(".blog-article-paragraph") ||
+                element.closest(".blog-list-view")
+            ) {
                 return;
             }
 
@@ -780,6 +783,7 @@
         initNavigation();
         initJumpLinks();
         initPageTransitions();
+        initServicesVideo();
         initSmoothScroll();
         initLandingPage();
         initIntroVideoLoader();
